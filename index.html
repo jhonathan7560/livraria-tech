@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeLivros | Livros de Tecnologia</title>
+  <meta name="description" content="Livraria digital especializada em livros de tecnologia. Programação, IA, cibersegurança, redes, hardware e muito mais.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top site-navbar" id="navbar">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
+      <span class="brand-mark"><i class="bi bi-code-slash"></i></span>
+      <span>Code<span class="brand-accent">Livros</span></span>
+    </a>
+
+    <form class="search-box d-none d-lg-flex" id="searchFormTop" role="search">
+      <i class="bi bi-search"></i>
+      <input type="search" id="searchInputTop" placeholder="Busque por livro ou autor" aria-label="Buscar livros">
+      <kbd>/</kbd>
+    </form>
+
+    <div class="nav-actions d-flex align-items-center gap-2">
+      <button class="btn btn-icon position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas" aria-controls="wishlistOffcanvas" aria-label="Abrir minha lista">
+        <i class="bi bi-heart"></i>
+        <span class="wishlist-badge" id="wishlistCount">0</span>
+      </button>
+      <button class="btn btn-login d-none d-sm-inline-flex" type="button" data-bs-toggle="modal" data-bs-target="#loginModal">
+        <i class="bi bi-person me-1"></i> Entrar
+      </button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Alternar menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#categorias">Categorias</a></li>
+        <li class="nav-item"><a class="nav-link" href="#mais-vendidos">Mais vendidos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+        <li class="nav-item d-lg-none mt-3">
+          <form class="mobile-search" id="searchFormMobile" role="search">
+            <i class="bi bi-search"></i>
+            <input type="search" id="searchInputMobile" placeholder="Buscar livros" aria-label="Buscar livros">
+          </form>
+        </li>
+        <li class="nav-item d-sm-none mt-3">
+          <button class="btn btn-login w-100" type="button" data-bs-toggle="modal" data-bs-target="#loginModal">Entrar</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="conteudo">
+
+  <!-- BANNER PRINCIPAL -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 hero-copy">
+          <span class="eyebrow"><i class="bi bi-stars"></i> A livraria de quem constrói o futuro</span>
+          <h1 class="hero-title">Conhecimento técnico que vira <span>habilidade real.</span></h1>
+          <p class="hero-text">Descubra livros escritos por quem vive a tecnologia. Capas exclusivas, linguagem direta e conteúdo aplicável ao seu próximo projeto.</p>
+          <div class="d-flex flex-wrap gap-3 hero-buttons">
+            <a href="#categorias" class="btn btn-primary-custom btn-lg">
+              <i class="bi bi-grid me-2"></i> Explorar livros
+            </a>
+            <a href="#sobre" class="btn btn-outline-custom btn-lg">
+              <i class="bi bi-play-circle me-2"></i> Conhecer a plataforma
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>500+</strong><span>Livros técnicos</span></div>
+            <div><strong>8</strong><span>Categorias</span></div>
+            <div><strong>24k</strong><span>Leitores ativos</span></div>
+          </div>
+        </div>
+        <div class="col-lg-6 hero-visual">
+          <img src="hero-illustration.svg" alt="Ilustração de livros de tecnologia empilhados" class="img-fluid hero-image">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section class="section" id="categorias">
+    <div class="container">
+      <div class="section-head d-flex flex-wrap align-items-end justify-content-between gap-3">
+        <div>
+          <span class="section-kicker">Explore por assunto</span>
+          <h2 class="section-title">Categorias</h2>
+          <p class="section-sub">Deslize cada linha para descobrir novos títulos. A rolagem fica só dentro da categoria.</p>
+        </div>
+        <div class="catalog-count" id="catalogCount">32 livros disponíveis</div>
+      </div>
+
+      <div class="filter-chips" id="filterChips" role="group" aria-label="Filtrar por categoria"></div>
+      <div id="searchNotice" class="search-notice d-none" role="status"></div>
+
+      <div id="categoriesContainer"></div>
+      <div id="emptyState" class="empty-state d-none">
+        <i class="bi bi-search"></i>
+        <h5>Nenhum livro encontrado</h5>
+        <p>Tente outro termo ou selecione a categoria “Todos”.</p>
+        <button class="btn btn-sm btn-primary-custom" id="clearFiltersBtn">Limpar filtros</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIS VENDIDOS -->
+  <section class="section section-alt" id="mais-vendidos" data-grid-section>
+    <div class="container">
+      <div class="section-head d-flex flex-wrap align-items-end justify-content-between gap-3">
+        <div>
+          <span class="section-kicker">Escolha dos leitores</span>
+          <h2 class="section-title">Mais vendidos</h2>
+        </div>
+        <a href="#categorias" class="text-link">Ver catálogo completo <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-4" id="bestsellersContainer"></div>
+    </div>
+  </section>
+
+  <!-- RECOMENDADOS -->
+  <section class="section" id="recomendados" data-grid-section>
+    <div class="container">
+      <div class="section-head d-flex flex-wrap align-items-end justify-content-between gap-3">
+        <div>
+          <span class="section-kicker">Seleção da equipe</span>
+          <h2 class="section-title">Recomendados para você</h2>
+        </div>
+      </div>
+      <div class="row g-4" id="recommendedContainer"></div>
+    </div>
+  </section>
+
+  <!-- NOVIDADES -->
+  <section class="section section-alt" id="novidades" data-grid-section>
+    <div class="container">
+      <div class="section-head d-flex flex-wrap align-items-end justify-content-between gap-3">
+        <div>
+          <span class="section-kicker">Recém-chegados</span>
+          <h2 class="section-title">Novidades de 2026</h2>
+        </div>
+      </div>
+      <div class="row g-4" id="newReleasesContainer"></div>
+    </div>
+  </section>
+
+  <!-- BANNER PROMOCIONAL -->
+  <section class="promo" id="promocao">
+    <div class="container">
+      <div class="promo-inner">
+        <div class="promo-glow"></div>
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="promo-badge"><i class="bi bi-lightning-charge-fill"></i> Oferta da semana</span>
+            <h2>Assine e leia sem limite.</h2>
+            <p>Acesse toda a biblioteca técnica por 12 meses e economize 40% em relação aos livros avulsos.</p>
+            <a href="#newsletter" class="btn btn-promo">Quero receber a oferta <i class="bi bi-arrow-right ms-2"></i></a>
+          </div>
+          <div class="col-lg-4 text-lg-end promo-price">
+            <span>de <s>R$ 1.199,00</s></span>
+            <strong>R$ 719,00</strong>
+            <small>12 meses · cancelamento livre</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="section" id="sobre">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <span class="section-kicker">Sobre a plataforma</span>
+          <h2 class="section-title">Feita para leitores que não param de evoluir.</h2>
+          <p class="about-text">A CodeLivros reúne obras técnicas relevantes em um só lugar. Cada título é selecionado por especialistas e organizado para você ir do conceito à prática sem perder tempo.</p>
+          <ul class="about-list">
+            <li><i class="bi bi-check-circle-fill"></i> Curadoria feita por profissionais da área</li>
+            <li><i class="bi bi-check-circle-fill"></i> Leitura em qualquer dispositivo</li>
+            <li><i class="bi bi-check-circle-fill"></i> Atualizações constantes do catálogo</li>
+          </ul>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-sm-6"><div class="feature-card"><i class="bi bi-journal-code"></i><h5>Conteúdo aplicável</h5><p>Exemplos reais e projetos para fixar cada conceito.</p></div></div>
+            <div class="col-sm-6"><div class="feature-card"><i class="bi bi-mortarboard"></i><h5>Para todos os níveis</h5><p>Da primeira linha de código à arquitetura avançada.</p></div></div>
+            <div class="col-sm-6"><div class="feature-card"><i class="bi bi-laptop"></i><h5>Leitura confortável</h5><p>Interface limpa, responsiva e sem distrações.</p></div></div>
+            <div class="col-sm-6"><div class="feature-card"><i class="bi bi-infinity"></i><h5>Catálogo vivo</h5><p>Novos títulos toda semana, sempre relevantes.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="text-center mb-5">
+            <span class="section-kicker">Dúvidas frequentes</span>
+            <h2 class="section-title">Perguntas frequentes</h2>
+          </div>
+          <div class="accordion faq-accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqHeading1"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1">Como funciona a assinatura?</button></h2>
+              <div id="faqCollapse1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion" aria-labelledby="faqHeading1"><div class="accordion-body">Você paga uma única vez e recebe acesso à biblioteca por 12 meses. Não há cobrança recorrente.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqHeading2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">Posso ler no celular e no tablet?</button></h2>
+              <div id="faqCollapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion" aria-labelledby="faqHeading2"><div class="accordion-body">Sim. O catálogo é responsivo e funciona em computadores, notebooks, tablets e celulares.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqHeading3"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3">Os livros são atualizados?</button></h2>
+              <div id="faqCollapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion" aria-labelledby="faqHeading3"><div class="accordion-body">Sim. Novos títulos entram toda semana e as edições existentes recebem revisões quando necessário.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqHeading4"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4">Como encontro um livro específico?</button></h2>
+              <div id="faqCollapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion" aria-labelledby="faqHeading4"><div class="accordion-body">Use o campo de busca no topo ou os filtros de categoria. A busca encontra títulos, autores e descrições.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqHeading5"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5">Posso cancelar quando quiser?</button></h2>
+              <div id="faqCollapse5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion" aria-labelledby="faqHeading5"><div class="accordion-body">Sim. O cancelamento é livre e pode ser feito a qualquer momento pelo painel da conta.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" id="newsletter">
+    <div class="container">
+      <div class="newsletter-card">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <h2>Receba novidades em primeira mão</h2>
+            <p>Lançamentos, promoções e dicas de leitura. Sem spam.</p>
+          </div>
+          <div class="col-lg-6">
+            <form class="newsletter-form" id="newsletterForm" novalidate>
+              <div class="input-group input-group-lg">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-control" id="newsletterEmail" placeholder="Seu melhor e-mail" aria-label="E-mail para novidades" required>
+                <button class="btn btn-primary-custom" type="submit">Inscrever</button>
+              </div>
+              <div class="invalid-feedback d-block" id="newsletterFeedback" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="navbar-brand text-white d-flex align-items-center gap-2 mb-3" href="#inicio">
+          <span class="brand-mark"><i class="bi bi-code-slash"></i></span>
+          <span>Code<span class="brand-accent">Livros</span></span>
+        </a>
+        <p class="footer-about">Livraria digital especializada em tecnologia. Leitura séria, linguagem simples, conhecimento aplicável.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Navegação</h6>
+        <ul class="footer-links"><li><a href="#inicio">Início</a></li><li><a href="#categorias">Categorias</a></li><li><a href="#mais-vendidos">Mais vendidos</a></li><li><a href="#sobre">Sobre</a></li></ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Categorias</h6>
+        <ul class="footer-links"><li><a href="#categorias" data-footer-category="Programação">Programação</a></li><li><a href="#categorias" data-footer-category="Inteligência Artificial">Inteligência Artificial</a></li><li><a href="#categorias" data-footer-category="Cibersegurança">Cibersegurança</a></li><li><a href="#categorias" data-footer-category="Hardware">Hardware</a></li></ul>
+      </div>
+      <div class="col-lg-4">
+        <h6>Contato</h6>
+        <ul class="footer-links"><li><i class="bi bi-envelope me-2"></i> contato@codelivros.com.br</li><li><i class="bi bi-telephone me-2"></i> (11) 4000-2026</li><li><i class="bi bi-geo-alt me-2"></i> São Paulo, Brasil</li></ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="d-flex flex-wrap justify-content-between gap-2 footer-bottom">
+      <span>© 2026 CodeLivros. Todos os direitos reservados.</span>
+      <span>Desenvolvido por <strong>Jhonathan Felipe da Silva</strong></span>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo"><i class="bi bi-arrow-up"></i></button>
+
+<!-- OFFCANVAS: MINHA LISTA -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistOffcanvas" aria-labelledby="wishlistOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="wishlistOffcanvasLabel"><i class="bi bi-heart-fill text-danger me-2"></i> Minha lista</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+  </div>
+  <div class="offcanvas-body">
+    <p class="text-muted small">Livros salvos para ler depois.</p>
+    <div id="wishlistItems"></div>
+    <div id="wishlistEmpty" class="wishlist-empty">
+      <i class="bi bi-heart"></i>
+      <p>Sua lista está vazia.</p>
+      <span>Clique no coração de um livro para salvá-lo aqui.</span>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: DETALHES DO LIVRO -->
+<div class="modal fade" id="bookModal" tabindex="-1" aria-labelledby="bookModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content" id="bookModalContent"></div>
+  </div>
+</div>
+
+<!-- MODAL: LOGIN -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content login-modal">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title" id="loginModalLabel"><i class="bi bi-person-circle me-2"></i> Entrar na conta</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm" novalidate>
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">E-mail</label>
+            <input type="email" class="form-control" id="loginEmail" placeholder="voce@email.com" required>
+            <div class="invalid-feedback" id="loginEmailFeedback">Informe um e-mail válido.</div>
+          </div>
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label">Senha</label>
+            <input type="password" class="form-control" id="loginPassword" placeholder="Mínimo de 6 caracteres" minlength="6" required>
+            <div class="invalid-feedback" id="loginPasswordFeedback">A senha precisa ter ao menos 6 caracteres.</div>
+          </div>
+          <button type="submit" class="btn btn-primary-custom w-100">Entrar</button>
+          <p class="text-center text-muted small mt-3 mb-0">Acesso de demonstração: use qualquer e-mail válido.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
